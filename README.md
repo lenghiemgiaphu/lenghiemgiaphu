@@ -6,7 +6,20 @@ Mathematics student at the **High School for the Gifted (PTNK), VNU-HCM** (Ho Ch
 
 ## Research and modelling
 
-[Public-Space Cooling Model](https://github.com/lenghiemgiaphu/public-space-cooling-model): a heat–moisture balance framework for choosing cooling systems in open-air and semi-open public spaces (HiMCM 2026, Problem B, Team #19386; results pending). An hourly, quasi-steady, single-zone model is run over seven summers of Open-Meteo data (June–August 2020–2026, 09:00–21:00, 7,728 hours per venue) for four venues (Hanoi Bus Shelter, Hanoi Railway Station, Honolulu Airport, Sun Devil Stadium) and three cooling systems (fans, medium and large evaporative coolers). Configurations are screened on a four-objective Pareto front and ranked with AHP (CR = 0.0038), then stress-tested with 56 one-at-a-time sensitivity cases, a +3 °C heatwave scenario and 10,000 Monte Carlo runs over 16 configurations. The main finding is that efficiency per kWh is not the same as risk reduction, and that the right technology depends on climate: evaporative cooling is limited by the small wet-bulb depression in humid Hanoi but works in dry Phoenix. At Sun Devil Stadium the share of person-hours in the danger zone (team-modified apparent temperature ≥ 38 °C) falls from 66.31% to 50.25% with 40 large evaporative units (`C-40`), and at Hanoi Railway Station from 56.84% to 49.50% with 40 medium units (`B-40`); about half of person-hours stay above the threshold, so hardware must be paired with shade, water and heat monitoring. Limits (uncalibrated model, internal comfort index, placeholder prices) are stated in the repository. I was team leader, formulated the Cooling-Efficiency and Semi-Open Rail Station models, and contributed to the Monte Carlo analysis and the blog post. Team: Le Minh, Do Le Chi Hung, Tran Hung Phat.
+**[Public-Space Cooling Model](https://github.com/lenghiemgiaphu/public-space-cooling-model)** — a heat–moisture balance framework for choosing cooling systems in open-air and semi-open public spaces. Submitted to HiMCM 2026 (Problem B, Team #19386, November 2026).
+
+**Question.** In open or semi-open spaces most cooled air is carried away by ventilation, so electricity or rated capacity says little about the relief people actually get. The project asks how much heat stress is removed *per kWh*, and whether that is the same as the best choice overall.
+
+**Method.** An hourly, quasi-steady, one-zone heat–moisture model with a served sub-zone, run over seven summers of Open-Meteo data (June–August 2020–2026, 7,728 operating hours per venue). It covers four venues (Hanoi bus shelter, Hanoi railway station, Honolulu airport, Sun Devil Stadium) and three systems (fans, medium and large evaporative coolers). People are scored with a team-modified apparent temperature (danger ≥ 38 °C). The 484 configurations are screened on a four-objective Pareto front and ranked with AHP (CR = 0.0038). Robustness checks: 56 one-at-a-time perturbations, a +3 °C warming scenario and 10,000 Monte Carlo draws.
+
+**Main findings**
+- Efficiency is not effectiveness: at the bus shelter one fan is about 3× more efficient per kWh than a large evaporative cooler, but removes only about half as many percentage points of danger.
+- Climate sets the value of evaporative cooling: a large unit reaches its rated 8 °C drop in 93% of Phoenix operating hours, but only 1.2% in Hanoi, because of the wet-bulb limit.
+- Official-model results: danger share at the stadium falls from 66.31% to 50.25% with 40 large evaporative units, and at the railway station from 56.84% to 49.50% with 40 medium units. About half of person-hours stay above the threshold, so hardware must be paired with shade, water and heat monitoring.
+
+**Limits (stated in the repository).** The model is not calibrated against field measurements. The comfort index is internal rather than a clinical standard, prices are placeholders, and the stadium result depends on assumptions about moisture and mixing.
+
+**My role.** Team leader. I formulated the cooling-efficiency and semi-open rail station models, worked on the weather data and references, contributed to the Monte Carlo analysis, and co-wrote the public blog post. Team: Lê Minh, Đỗ Lê Chí Hùng, Trần Hưng Phát.
 
 ```text
 Open-Meteo hourly weather (2020–2026, 09:00–21:00) + occupancy + venue geometry
