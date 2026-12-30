@@ -1,26 +1,30 @@
 # Le Nghiem Gia Phu · Lê Nghiêm Gia Phú
 
-Mathematics student at the **High School for the Gifted (PTNK), VNU-HCM** (Ho Chi Minh City, Vietnam). I like projects where a transparent model meets imperfect real data: low-bit quantization of language models, heat–moisture modelling of public spaces, or machine translation for a low-resource language. I plan to study Applied Mathematics, Computer Science and Artificial Intelligence.
+Mathematics student at the **High School for the Gifted (PTNK), VNU-HCM** (Ho Chi Minh City, Vietnam). I build projects where transparent mathematical models meet imperfect real data—spanning low-bit LLM quantization, urban heat–moisture physics, and low-resource NLP. Prospective undergraduate applicant in **Applied Mathematics, Computer Science, and Artificial Intelligence**.
+
 
 ---
 
 ## Research and modelling
 
-**[nano-quant-dynamics](https://github.com/lenghiemgiaphu/nano-quant-dynamics)**: Hadamard rotations for 4-bit and 2-bit quantization-aware training<br>
-A 19M-parameter Transformer trained from scratch in PyTorch on TinyStories. Adding a block-wise Fast Walsh–Hadamard Transform before fake quantization cuts the W4A4 QAT gap to FP16 from 8.6% to 4.1% (4.91 ± 0.02 vs. 4.72 PPL), lowers mean SwiGLU down-projection kurtosis from 86 to 4.7, and reaches 5.26 PPL at W2A4 (5× smaller weights).
+**[nano-quant-dynamics](https://github.com/lenghiemgiaphu/nano-quant-dynamics)** — *Hadamard rotations for 4-bit and 2-bit quantization-aware training*
+- Trained a **19M-parameter Transformer** from scratch in PyTorch on TinyStories with block-wise Fast Walsh–Hadamard Transforms (**FWHT**, $B = 64$) before fake quantization.
+- Cut the W4A4 QAT gap to FP16 from **8.6% to 4.1%** (**4.91 ± 0.02 vs. 4.72 PPL** over 3 seeds), lowered mean SwiGLU down-projection kurtosis from **86 to 4.7**, and reached **5.26 PPL at W2A4** (**5× smaller weight footprint**).
 
-```text
-NanoLLM 19M ──(FWHT, B=64)──▶ rotated x, W ──(LSQ QAT)──▶ W4A4 / W2A4
-(FP16 base)                                                    │
-                                                               ▼
-                                   eval: PPL · κ · eRank · cos · λ_max
+```mermaid
+flowchart LR
+    A["NanoLLM 19M<br/>(FP16 base)"] --> B["Block-wise FWHT<br/>(B = 64)"]
+    B --> C["LSQ QAT<br/>(W4A4 / W2A4)"]
+    C --> D["Eval: PPL · κ · eRank<br/>cos · λ_max"]
 ```
 
-**[public-space-cooling-model](https://github.com/lenghiemgiaphu/public-space-cooling-model)**: heat–moisture cooling optimization for open public spaces<br>
-An hourly one-zone heat–moisture balance across seven summers of Open-Meteo data (2020–2026) and four venues, submitted to **HiMCM 2026** (Problem B; team leader). Screens 484 configurations via a four-objective Pareto front and AHP (CR = 0.0038), stress-tested with 56 OAT cases, a +3 °C warming scenario, and 10,000 Monte Carlo draws—reducing Sun Devil Stadium danger share from 66.31% to 50.25%.
+**[public-space-cooling-model](https://github.com/lenghiemgiaphu/public-space-cooling-model)** — *Heat–moisture cooling optimization for open public spaces (HiMCM 2026, Problem B; Team Leader)*
+- Built an hourly one-zone heat–moisture balance across **7 summers of Open-Meteo data (2020–2026)** and 4 venues.
+- Screened **484 configurations** via a 4-objective Pareto front & AHP (`CR = 0.0038`), stress-tested with **56 OAT cases**, a **+3 °C warming scenario**, and **10,000 Monte Carlo draws**—cutting Sun Devil Stadium danger share from **66.31% to 50.25%**.
 
-**[low-resource-ede-vietnamese-nmt](https://github.com/lenghiemgiaphu/low-resource-ede-vietnamese-nmt)**: proof-of-concept Ede–Vietnamese machine translation<br>
-Built for the PIISE Research Program (with Trần Hưng Phát) for a ~400k-speaker language. Fine-tunes `facebook/nllb-200-distilled-600M` with Indonesian (`ind_Latn`) as a proxy source token on 816 augmented sentence pairs scraped from VOV4, cutting validation loss from 4.709 to 2.888 (SacreBLEU 12.46).
+**[low-resource-ede-vietnamese-nmt](https://github.com/lenghiemgiaphu/low-resource-ede-vietnamese-nmt)** — *Proof-of-concept Ede–Vietnamese neural machine translation (PIISE Research Program)*
+- Fine-tuned `facebook/nllb-200-distilled-600M` using Indonesian (`ind_Latn`) as a proxy source token on **816 augmented sentence pairs** scraped from VOV4 (with Trần Hưng Phát), for a ~400k-speaker language.
+- Cut validation loss from **4.709 to 2.888** (**SacreBLEU 12.46**).
 
 ---
 
