@@ -18,6 +18,10 @@ flowchart LR
     C --> D["Eval: PPL · κ · eRank<br/>cos · λ_max"]
 ```
 
+**[neural-operator-pde](https://github.com/lenghiemgiaphu/neural-operator-pde)** — *When does step doubling fail as an error indicator for neural operators?*
+- Compared **FNO, U-Net, and CNN** surrogates (3 seeds each) on 1D Burgers and 2D Navier–Stokes under **27 test conditions** with shifted viscosity and initial spectra; claims and thresholds were fixed before the final test set was scored.
+- On Burgers, the label-free indicator flags bad predictions with **AUROC ≥ 0.994**, matching a 3-model ensemble. On Navier–Stokes, a pooled AUROC of **0.92–0.96** hides a failure: under viscosity shifts it barely ranks the errors (**mean ρ from −0.04 to 0.29**).
+
 **[public-space-cooling-model](https://github.com/lenghiemgiaphu/public-space-cooling-model)** — *Heat–moisture cooling optimization for open public spaces (HiMCM 2026, Problem B; Team Leader)*
 - Built an hourly one-zone heat–moisture balance across **7 summers of Open-Meteo data (2020–2026)** and 4 venues.
 - Screened **484 configurations** via a 4-objective Pareto front & AHP (`CR = 0.0038`), stress-tested with **56 OAT cases**, a **+3 °C warming scenario**, and **10,000 Monte Carlo draws**—cutting Sun Devil Stadium danger share from **66.31% to 50.25%**.
